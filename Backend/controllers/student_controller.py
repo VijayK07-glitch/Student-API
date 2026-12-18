@@ -128,7 +128,8 @@ def import_students(db: Session, file: UploadFile):
             email = str(row["email"]).strip().lower()
 
             if not email or email == "nan":
-                raise HTTPException(
+                raise HTTP
+            Exception(
                     status_code=400,
                     detail="Email cannot be empty"
                 )
@@ -223,6 +224,7 @@ def process_excel_background(
 
         students = []
         seen_emails = set()
+        skipped_count = 0
 
         # Validate each student record
         for _, row in df.iterrows():
@@ -233,18 +235,16 @@ def process_excel_background(
                 raise ValueError("Email cannot be empty")
 
             if email in seen_emails:
-                raise ValueError(
-                    f"Duplicate email: {email}"
-                )
+                logger.info("Skipping duplicate email in Excel: %s", email)
+                continue    
 
             existing = db.query(Student).filter(
                 Student.email == email
             ).first()
 
             if existing:
-                raise ValueError(
-                    f"Email already exists: {email}"
-                )
+                logger.info("Skipping duplicate email: %s", email)
+                continue
 
             seen_emails.add(email)
 
@@ -270,9 +270,14 @@ def process_excel_background(
 
         import_jobs[job_id] = {
             "status": "completed",
-            "message": f"{len(students)} students imported successfully",
-            "database": database_key
-        }
+            "message": (
+                f"{len(students)} students imported successfully. "
+                f"{skipped_count} students skipped due to duplicate emails."
+            ),
+            "database": database_key,
+            "imported_count": len(students),
+            "skipped_count": skipped_count
+}
 
     except Exception as error:
 

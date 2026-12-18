@@ -1,0 +1,174 @@
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+/* Main Application */
+.app {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 30px;
+}
+
+/* Main Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 35px;
+  color: #1e293b;
+}
+
+/* Section Cards */
+.database-section,
+.upload-section,
+.students-section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Labels */
+label {
+  font-weight: bold;
+  margin-right: 15px;
+}
+
+/* Input and Dropdown */
+select,
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 12px;
+}
+
+/* Buttons */
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 12px 10px 12px 0;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Disabled Buttons */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+select:disabled,
+input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Section Headings */
+h2 {
+  margin-bottom: 15px;
+  color: #1e293b;
+}
+
+/* Status Messages */
+.upload-message,
+.fetch-message {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+/* Success Message */
+.success-message {
+  color: #15803d;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Error Message */
+.error-message {
+  color: #dc2626;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Processing Message */
+.processing-message {
+  color: #d97706;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* Student Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 13px;
+  text-align: left;
+}
+
+th {
+  background-color: #eaf0ff;
+  color: #1e293b;
+}
+
+/* Table Row Hover */
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app {
+    margin: 15px auto;
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+
+  .database-section,
+  .upload-section,
+  .students-section {
+    padding: 15px;
+  }
+
+  select,
+  input {
+    max-width: 100%;
+  }
+}
+ 

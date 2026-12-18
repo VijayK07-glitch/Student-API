@@ -1,4 +1,4 @@
-
+﻿
 from fastapi import (
     APIRouter,
     Depends,
@@ -8,16 +8,19 @@ from fastapi import (
     Form,
     HTTPException
 )
+
 from typing import Literal
 import uuid
 from sqlalchemy.orm import Session
 
-from database.connection import get_db
+from database.connection import get_db, get_session_factory
 from controllers import student_controller
+
 from views.student_schema import (
     StudentUpdate,
     StudentResponse
 )
+
 from logging_config import logger
 
 
@@ -27,16 +30,22 @@ router = APIRouter(
 )
 
 
-# GET - Retrieve all students
+# GET - Retrieve all students from selected database
 @router.get("/", response_model=list[StudentResponse])
-def read_students(db: Session = Depends(get_db)):
-    return student_controller.get_students(db)
+def read_students(
+    database_key: Literal[
+        "studentmanagement",
+        "studentmanagement2"
+    ] = "studentmanagement"
+):
+    SessionFactory = get_session_factory(database_key)
+    db = SessionFactory()
 
+    try:
+        return student_controller.get_students(db)
 
-# GET - Retrieve student by ID
-@router.get("/{student_id}", response_model=StudentResponse)
-def read_student(student_id: int, db: Session = Depends(get_db)):
-    return student_controller.get_student(db, student_id)
+    finally:
+        db.close()
 
 
 # PUT - Update student
@@ -46,13 +55,23 @@ def update_student(
     student: StudentUpdate,
     db: Session = Depends(get_db)
 ):
-    return student_controller.update_student(db, student_id, student)
+    return student_controller.update_student(
+        db,
+        student_id,
+        student
+    )
 
 
 # DELETE - Delete student
 @router.delete("/{student_id}")
-def remove_student(student_id: int, db: Session = Depends(get_db)):
-    return student_controller.delete_student(db, student_id)
+def remove_student(
+    student_id: int,
+    db: Session = Depends(get_db)
+):
+    return student_controller.delete_student(
+        db,
+        student_id
+    )
 
 
 # GET - Check Excel import status
@@ -62,12 +81,14 @@ def get_import_status(job_id: str):
     job = student_controller.import_jobs.get(job_id)
 
     if job is None:
-        return {"message": "Import job not found"}
+        return {
+            "message": "Import job not found"
+        }
 
     return job
 
 
-# POST - Upload Excel file with database selection
+# POST - Upload Excel file and start background import
 @router.post("/import")
 def import_students(
     background_tasks: BackgroundTasks,
@@ -79,7 +100,9 @@ def import_students(
 ):
 
     filename = file.filename or "unknown"
+
     file_content = file.file.read()
+
     job_id = str(uuid.uuid4())
 
     student_controller.import_jobs[job_id] = {
