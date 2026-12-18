@@ -1,4 +1,3 @@
-
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
@@ -21,6 +20,21 @@ DB_CONFIG = {
         "database": os.getenv("DB2_NAME"),
         "username": os.getenv("DB2_USER"),
         "password": os.getenv("DB2_PASSWORD"),
+    },
+    "department1": {
+    "host": os.getenv("DEPT_DB_HOST"),
+    "port": os.getenv("DEPT_DB_PORT"),
+    "database": os.getenv("DEPT1_NAME"),
+    "username": os.getenv("DEPT_DB_USER"),
+    "password": os.getenv("DEPT_DB_PASSWORD"),
+    },
+
+    "department2": {
+    "host": os.getenv("DEPT_DB_HOST"),
+    "port": os.getenv("DEPT_DB_PORT"),
+    "database": os.getenv("DEPT2_NAME"),
+    "username": os.getenv("DEPT_DB_USER"),
+    "password": os.getenv("DEPT_DB_PASSWORD"),
     },
 }
 
